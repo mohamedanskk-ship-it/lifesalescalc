@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Calculator</title>
+    <style>
+        body { font-family: Arial; padding: 20px; max-width: 500px; margin: auto; }
+        input { width: 100%; padding: 8px; margin: 5px 0; }
+        .box { padding: 15px; border: 1px solid #ccc; border-radius: 10px; margin-top: 20px; }
+        h2 { margin-top: 30px; }
+    </style>
+</head>
+<body>
+
+    <h1>Sales Metrics Calculator (Shijina Shamsudeen)</h1>
+
+    <label>Sale</label>
+    <input type="number" id="sale" value="4629">
+
+    <label>Medicine</label>
+    <input type="number" id="medicine" value="971">
+
+    <label>NPH</label>
+    <input type="number" id="nph" value="2453">
+
+    <label>Online</label>
+    <input type="number" id="online" value="115">
+
+    <label>Delivery</label>
+    <input type="number" id="delivery" value="9">
+
+    <label>Walk-ins</label>
+    <input type="number" id="walkins" value="50">
+
+    <button onclick="calculate()" style="margin-top:15px; padding:10px 20px;">Calculate</button>
+
+    <div class="box">
+        <h2>Output</h2>
+        <p><strong>ADS:</strong> <span id="ads"></span></p>
+        <p><strong>NPH:</strong> <span id="nph_out"></span></p>
+        <p><strong>NON PHARMA:</strong> <span id="nonpharma"></span></p>
+        <p><strong>ADC:</strong> <span id="adc"></span></p>
+        <p><strong>ATV:</strong> <span id="atv"></span></p>
+    </div>
+
+<script>
+function calculate() {
+    let sale = Number(document.getElementById("sale").value);
+    let medicine = Number(document.getElementById("medicine").value);
+    let nph = Number(document.getElementById("nph").value);
+    let delivery = Number(document.getElementById("delivery").value);
+    let walkins = Number(document.getElementById("walkins").value);
+
+    let nonPharma = sale - medicine;
+    let adc = walkins + delivery;
+    let atv = adc > 0 ? (sale / adc).toFixed(2) : 0;
+
+    document.getElementById("ads").innerText = sale;
+    document.getElementById("nph_out").innerText = nph;
+    document.getElementById("nonpharma").innerText = nonPharma;
+    document.getElementById("adc").innerText = adc;
+    document.getElementById("atv").innerText = atv;
+}
+</script>
+
+</body>
+</html>
